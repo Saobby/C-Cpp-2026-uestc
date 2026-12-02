@@ -6,17 +6,11 @@
 #include "decider.h"
 #include "game_engine.h"
 #include "input.h"
-#include "patterns_table_mgr.h"
+#include "patterns_table.h"
 
 static int board[15 * 15] = {0};
 
 int main() {
-    // save_patterns_table();
-    Table table;
-    if (load_patterns_table(&table) != 0) {
-        gen_patterns_table(&table);  // 没有表文件就现场生成
-    }
-
     int rsp = -1;
     printf("你想要先手吗");
     const InputResult in = input_ask_yes_no(&rsp, 1);
@@ -45,7 +39,7 @@ int main() {
                 printf("你赢了!你赢了!你赢了!你赢了!你赢了!你赢了!你赢了!\n");
                 return 0;
             }
-            const Pos pos = search(&table, board, 1);
+            const Pos pos = search(&PATTERNS_TABLE, board, 1);
             if (pos.x == -1 || pos.y == -1) {
                 printf("棋盘满了!平局!平局!\n");
                 return 0;
@@ -63,7 +57,7 @@ int main() {
         move(board, 7, 7, 1);
         print_board(board);
         while (1) {
-            const Pos pos = search(&table, board, -1);
+            const Pos pos = search(&PATTERNS_TABLE, board, -1);
             if (pos.x == -1 || pos.y == -1) {
                 printf("棋盘满了!平局!平局!\n");
                 return 0;
