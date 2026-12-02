@@ -101,7 +101,7 @@ long evaluate(const Table * table, const int * board) {
     const int target_colors[] = {-1, 1};
     int checked_pos[2][15 * 15][4] = {0};  // 结构: [颜色][坐标索引][方向]，用于记录每个点在每个方向上是否已经检查过
     int crossing_count[2][15 * 15] = {0};  // 结构: [颜色][坐标索引]
-    int crossing_score_sum[2][15 * 15] = {0};  // 结构: [颜色][坐标索引]
+    long crossing_score_sum[2][15 * 15] = {0};  // 结构: [颜色][坐标索引]
     int crossing_points_idx[2][15 * 15];  // 结构: [颜色][索引]
     int crossing_points_idx_added[2][15 * 15] = {0};  // 结构: [颜色][交叉点索引]
     for (int i = 0; i < 2; i++) {
