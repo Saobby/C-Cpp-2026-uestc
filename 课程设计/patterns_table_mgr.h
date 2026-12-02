@@ -5,12 +5,7 @@
 #ifndef CCPP2026_PATTERNS_TABLE_MGR_H
 #define CCPP2026_PATTERNS_TABLE_MGR_H
 
-#define PATTERNS_TABLE_SIZE 19683
-
-typedef struct Table {
-    int table[PATTERNS_TABLE_SIZE];  // 3^9
-    int offset[PATTERNS_TABLE_SIZE];
-}Table;
+#include "patterns_table.h"
 
 int get_blk_type(int idx, int pos);
 

@@ -6,7 +6,7 @@
 #define CCPP2026_DECIDER_H
 
 #define SEARCH_DEPTH 4
-#include "patterns_table_mgr.h"
+#include "patterns_table.h"
 
 typedef struct Pos {
     int x;

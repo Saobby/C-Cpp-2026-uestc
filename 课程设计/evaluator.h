@@ -4,7 +4,7 @@
 
 #ifndef CCPP2026_EVALUATOR_H
 #define CCPP2026_EVALUATOR_H
-#include "patterns_table_mgr.h"
+#include "patterns_table.h"
 
 typedef struct Pattern {
     int pattern_type;

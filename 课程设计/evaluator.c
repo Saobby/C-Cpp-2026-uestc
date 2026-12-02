@@ -3,8 +3,7 @@
 //
 
 #include "evaluator.h"
-#include <math.h>
-#include "patterns_table_mgr.h"
+#include "patterns_table.h"
 
 static const int pattern_scores[] = {
         0,  // 未找到
