@@ -83,3 +83,32 @@ InputResult input_ask_move(int * x, int * y, const int * board) {
         return INPUT_OK;
     }
 }
+
+InputResult input_ask_yes_no(int * resp, const int default_resp) {
+    while (1) {
+        if (default_resp == 1) {  // 默认是
+            printf("(Y/n):");
+        }else {
+            printf("(y/N):");
+        }
+        fflush(stdout);
+        char line[32];
+        if (input_read_line(line, sizeof(line)) != INPUT_LINE_OK) {
+            return INPUT_EOF;
+        }
+        const char * p = skip_space(line);
+        if (*p == 'y' || *p == 'Y') {
+            *resp = 1;
+            return INPUT_OK;
+        }
+        if (*p == 'n' || *p == 'N') {
+            *resp = 0;
+            return INPUT_OK;
+        }
+        if (*p == '\0') {
+            *resp = default_resp;
+            return INPUT_OK;
+        }
+        printf("请输入有效的值");
+    }
+}

@@ -21,4 +21,6 @@ int input_parse_pos(const char * line, int * x, int * y);
 
 InputResult input_ask_move(int * x, int * y, const int * board);
 
+InputResult input_ask_yes_no(int * resp, int default_resp);
+
 #endif //CCPP2026_INPUT_H
